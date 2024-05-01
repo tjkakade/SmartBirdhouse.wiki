@@ -1,5 +1,6 @@
 # Abstract
 ## Team Members
+Tejas Kakade, Holden Knope, Gabriel Weese
 
 # Table of Contents
 

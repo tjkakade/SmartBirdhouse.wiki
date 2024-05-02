@@ -217,7 +217,7 @@ fs.readFile(‘test.jpg’,
 This will spin up a small node.js server. You can change the filepath from ‘test.jpg’ to any other alternative if you’d like to save the pictures in a different location.
 # Demo
 ![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/housegif.gif?raw=true)
-![Demo Video](https://youtube.com/embed/jd_XqFfXsD8)
+Video Link - https://www.youtube.com/watch?v=jd_XqFfXsD8
 
 # Conclusions
 ##  Conclusions and Error Analysis

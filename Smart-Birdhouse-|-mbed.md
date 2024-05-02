@@ -64,6 +64,7 @@ int main(void)
 }
 ## Sensors and Motor
 ***
+```
 void toggleMotor() {
     while (true) {
         
@@ -92,7 +93,8 @@ void toggleMotor() {
     }
 }
 
-***
+```
+```
 void birdDetected() {
     while (1) {
         int status;
@@ -129,6 +131,7 @@ void birdDetected() {
         }
     }
 }
+```
 ## NodeRED
 For the raspberry pi portion of the project, all example code will be written assuming a Raspberry Pi Zero, but the procedures would be similar setting it up on a different Pi. 
 

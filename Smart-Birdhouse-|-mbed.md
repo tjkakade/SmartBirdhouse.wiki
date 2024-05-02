@@ -107,10 +107,11 @@ fs.readFile(‘test.jpg’,
 This will spin up a small node.js server. You can change the filepath from ‘test.jpg’ to any other alternative if you’d like to save the pictures in a different location.
 # Demo
 # Conclusions
-## Error Analysis
+##  Conclusions and Error Analysis
 We diagnosed and debugged quite a few unexpected errors that challenged us throughout the design process for the birdhouse. The errors with corresponding analyses and solutions are listed below:
 * The motor was initially not torqued enough to spool up the birdhouse door, so to combat the lab of tension and moment, we replaced the initially heavy trap door with a much lighter one. The motor was still not able to pull it up because of a steep angle, so we added a wheel to the motor to act as a makeshift wire spool. With the wheel attached, we also moved the motor to a steeper-angled location on the roof, which effectively opened and closed the door. At times the door did not fully close, which was mitigated by increasing motor speed and adding a weight to the door so it would drop down easier.
-* The sonar sensor... <what happened, why switch to TOF?>
+* The sonar sensor was having some difficulty integrating with other libraries due to an Mbed library mismatch with other components.
+* There is an out of date library dependency in the native camera-api library for node-red. It has num-py dependency for python 2.7 that is no longer even available. This prevents using the built-in camera-api and requires calling a terminal command instead. 
 * The NodeRED integration was initially intended to send out a tweet with the image of the bird that was captured. However, the software was outdated and Twitter no longer had a compatible developer API, so we pivoted to using a local webpage to display the image instead. This solution was effective and transmitted easily.
 * The initial implementation of the sensors within the birdhouse was implemented using interrupts, which caused a string of errors. This issue was handled far more effectively when we switched to threads, as multiple sensors could display readings at the same time.
 

@@ -35,7 +35,9 @@ First begin by setting up a disk image here if you don’t currently have one.
 
 After initializing a disk image, you may have to change a few settings to enable to camera. 
 Ensure that your connection to the PiCamera is facing the right direction. The pins on the band should be facing towards the camera lens.
-![](https://github.com/tjkakade/SmartBirdhouse/images/yesno.png)
+
+
+![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/yesno.png)
 
 You can test the camera connection by typing 
 `libcamera-hello` 
@@ -48,12 +50,15 @@ The next steps begin with setting up the node-red environment.
 You can check that node-red is installed by typing 
 `which node-red` 
 It is recommended that you start node-red from the application window instead of the terminal because some of the default node-red symbolic links don’t always link to the latest version of node-red. 
-![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/nodestart.png)
+
+
+![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/nodestart.png)
 
  
 After node-red initializes, you can navigate to IP address of the PI. 
 You should be prompted with the blank node-red screen:
-![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/empty.png)
+
+![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/empty.png)
 
 The important nodes on the left-side are the **inject, exec, GPIO In, and GPIO Out** pins. 
 
@@ -63,13 +68,13 @@ First begin by wiring up the camera section. This will include one of the **exec
 You will want the following command in the command box of the command portion of the **exec** function 
 `libcamera-jpeg -o test.jpg`
 
-![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/Capture.jpg) 
+![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/Capture.JPG) 
 
 This will save a maximum resolution image using the picamera in the directory that node-red is launched in. 
 
 You can cause this to trigger based on an outside input by connecting it to a **GPIO In** input node. 
 
-![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/ddkkdkdkd.jpg) 
+![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/ddkkdkdkd.JPG) 
  
 The GPIO node will give you the option to assign a pin value to the input. For the purposes of the example, GPIO5 was chosen, but most pins should work. 
 
@@ -79,12 +84,13 @@ The next component of the node-red interface is the open/close functionality of 
 
 After setting the value of the **Open** payload to 1, and the value of the closed payload to 0, you can now modify the GPIO pin output value based on interrupts.
  
-![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/dlkjdklsa.jpg) 
+![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/dlkjdklsa.JPG) 
 
-![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/fndndn.jpg) 
+![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/fndndn.JPG) 
+
 This functionality should allow for the pi to send and receive GPIO input and use that functionality to prompt a picture to be taken.
 After adding outputs for the exec debug functions it should look like the following
-![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/kdkdkd.jpg) 
+![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/kdkdkd.JPG) 
 
 ## Node.js
 For the purposes of this demo we will be hosting the site on a node.js server and serving the image taken statically. After installing node.js, the following image.js will allow a static node server to host the image we have taken using node-red 

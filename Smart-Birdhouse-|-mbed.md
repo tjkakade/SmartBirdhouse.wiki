@@ -15,7 +15,9 @@ Birdhouses have been a staple structure to feed birds outside of homes for decad
 * [ICM20948 Breakout Temperature Sensor](https://www.sparkfun.com/products/15335)
 * [Raspberry Pi CSI Camera](https://www.raspberrypi.com/products/camera-module-v2/)
 
-## Schematic Wiring Diagram
+## Block Wiring Diagram
+
+
 ## Pin Layout
 ## Setup Images
 

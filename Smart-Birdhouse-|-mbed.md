@@ -9,6 +9,8 @@ Birdhouses have been a staple structure to feed birds outside of homes for decad
 
 # Design and Architecture
 ## Parts List
+* [LPC1768 mbed Microcontroller](https://os.mbed.com/platforms/mbed-LPC1768/)
+* [Raspberry Pi](https://www.raspberrypi.com/)
 * [VL53L0X LIDAR Time of Flight Sensor](https://www.adafruit.com/product/3317)
 * [TB6612FNG H-Bridge Breakout Motor Driver](https://www.sparkfun.com/products/14451)
 * [DG01D DC Motor](https://www.sparkfun.com/products/18625)

@@ -9,6 +9,11 @@ Birdhouses have been a staple structure to feed birds outside of homes for decad
 
 # Design and Architecture
 ## Parts List
+* [VL53L0X LIDAR Time of Flight Sensor](https://www.adafruit.com/product/3317)
+* [TB6612FNG H-Bridge Breakout Motor Driver](https://www.sparkfun.com/products/14451)
+* [DG01D DC Motor](https://www.sparkfun.com/products/18625)
+* [ICM20948 Breakout Temperature Sensor](https://www.sparkfun.com/products/15335)
+* [Raspberry Pi CSI Camera](https://www.raspberrypi.com/products/camera-module-v2/)
 
 ## Schematic Wiring Diagram
 ## Pin Layout

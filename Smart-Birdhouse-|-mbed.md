@@ -16,7 +16,7 @@ Birdhouses have been a staple structure to feed birds outside of homes for decad
 * [Raspberry Pi CSI Camera](https://www.raspberrypi.com/products/camera-module-v2/)
 
 ## Block Wiring Diagram
-
+![](https://github.com/tjkakade/SmartBirdhouse/blob/718d786104774614bf625e1bc559e69df725080e/images/house2.jpg)
 
 ## Pin Layout
 ## Setup Images

@@ -29,9 +29,83 @@ The ToF sensor is integrated with the Pi camera to generate a response once a bi
 # Source Code
 ## Sensors and Motor
 ## NodeRED
+For the raspberry pi portion of the project, all example code will be written assuming a Raspberry Pi Zero, but the procedures would be similar setting it up on a different Pi. 
 
+First begin by setting up a disk image here if you don’t currently have one. 
+
+After initializing a disk image, you may have to change a few settings to enable to camera. 
+Ensure that your connection to the PiCamera is facing the right direction. The pins on the band should be facing towards the camera lens.
+![](https://github.com/tjkakade/SmartBirdhouse/images/yesno.png)
+
+You can test the camera connection by typing 
+`libcamera-hello` 
+In the terminal and seeing if the camera connection is found. 
+
+If the camera itself is found, you can move on to the next steps. 
+
+The next steps begin with setting up the node-red environment. 
+
+You can check that node-red is installed by typing 
+`which node-red` 
+It is recommended that you start node-red from the application window instead of the terminal because some of the default node-red symbolic links don’t always link to the latest version of node-red. 
+![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/nodestart.png)
+
+ 
+After node-red initializes, you can navigate to IP address of the PI. 
+You should be prompted with the blank node-red screen:
+![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/empty.png)
+
+The important nodes on the left-side are the **inject, exec, GPIO In, and GPIO Out** pins. 
+
+First begin by wiring up the camera section. This will include one of the **exec** functions. 
+
+
+You will want the following command in the command box of the command portion of the **exec** function 
+`libcamera-jpeg -o test.jpg`
+
+![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/Capture.jpg) 
+
+This will save a maximum resolution image using the picamera in the directory that node-red is launched in. 
+
+You can cause this to trigger based on an outside input by connecting it to a **GPIO In** input node. 
+
+![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/ddkkdkdkd.jpg) 
+ 
+The GPIO node will give you the option to assign a pin value to the input. For the purposes of the example, GPIO5 was chosen, but most pins should work. 
+
+By connecting the this GPIO in to the **exec** function, a picture can be taken when the input is read. 
+
+The next component of the node-red interface is the open/close functionality of the door. This is where the **Interrupt** and **GPIO Out** pins come in handy. You can attach both outputs to a GPIO pin set similarly to the past example. 
+
+After setting the value of the **Open** payload to 1, and the value of the closed payload to 0, you can now modify the GPIO pin output value based on interrupts.
+ 
+![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/dlkjdklsa.jpg) 
+
+![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/fndndn.jpg) 
+This functionality should allow for the pi to send and receive GPIO input and use that functionality to prompt a picture to be taken.
+After adding outputs for the exec debug functions it should look like the following
+![](https://github.com/tjkakade/SmartBirdhouse/blob/8eccaac08e0a85bb2fe67be1243b5a6f6acb2237/kdkdkd.jpg) 
+
+## Node.js
+For the purposes of this demo we will be hosting the site on a node.js server and serving the image taken statically. After installing node.js, the following image.js will allow a static node server to host the image we have taken using node-red 
+
+```
+const http = require("http");
+const fs = require("fs");
+http.createServer((req, res) => {
+res.writeHead(200, {
+            "Content-Type": ‘image/jpg’
+        });
+fs.readFile(‘test.jpg’,
+            function (err, content) {
+                // Serving the image
+                res.end(content);
+            });
+});
+    .listen(3000, "127.0.0.1");
+```
+This will spin up a small node.js server. You can change the filepath from ‘test.jpg’ to any other alternative if you’d like to save the pictures in a different location.
 # Demo
-
 # Conclusions
 ## Error Analysis
 We diagnosed and debugged quite a few unexpected errors that challenged us throughout the design process for the birdhouse. The errors with corresponding analyses and solutions are listed below:

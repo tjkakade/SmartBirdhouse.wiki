@@ -17,8 +17,10 @@ Birdhouses have been a staple structure to feed birds outside of homes for decad
 * [ICM20948 Breakout Temperature Sensor](https://www.sparkfun.com/products/15335)
 * [Raspberry Pi CSI Camera](https://www.raspberrypi.com/products/camera-module-v2/)
 
-## Block Wiring Diagram
+## Wiring Analysis and Setup
 ![](https://github.com/tjkakade/SmartBirdhouse/blob/718d786104774614bf625e1bc559e69df725080e/images/house2.jpg)
+The block diagram is representative of how each device should be interconnected. The focal point of the Smart Birdhouse is the automatic door driven by a DC motor, which is controlled by an H-Bridge motor driver. The user can remotely send open and close requests via the Raspberry Pi, which will subsequently hold the trap door open or closed. The temperature sensor displays the current and average temperatures over the past 30 minutes, which is displayed back to the user. 
+The ToF sensor is integrated with the Pi camera to generate a response once a bird has been detected. If the sensor indicates a bird has entered the house, the camera will capture an image and display it on a locally hosted website using NodeRED. 
 
 ## Pin Layout
 ## Setup Images

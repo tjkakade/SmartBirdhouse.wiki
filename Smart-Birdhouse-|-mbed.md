@@ -44,7 +44,91 @@ The ToF sensor is integrated with the Pi camera to generate a response once a bi
 ## Setup Images
 
 # Source Code
+***
+
+Thread thread1;
+Thread thread2;
+Thread thread3;
+
+int main(void)
+{   
+    
+    printf("start...\r\n");
+    thread1.start(birdDetected);
+    thread2.start(temp);
+    thread3.start(toggleMotor);
+    
+    while (1) {
+        Thread::wait(100);
+    }
+}
 ## Sensors and Motor
+***
+void toggleMotor() {
+    while (true) {
+        
+        // Wait for button press
+
+
+        if (button.read() && !doorCheck && !doorOpen) { // door opening
+            printf("Motor opening...\r\n");
+            motor.speed(-0.8); // open the door
+            ThisThread::sleep_for(550); // motor runs for 1.0 second
+            doorOpen = true;
+            doorCheck = true;
+        } else if (!button.read() && doorCheck && doorOpen) {
+            printf("Motor closing...\r\n");
+            motor.speed(0.3); // close the door
+            ThisThread::sleep_for(200); // motor runs for 1.0 second
+            doorOpen = false;
+            doorCheck = false;
+        } else {
+            printf("Door is closed...\r\n");
+            printf("%d",button.read());
+        }
+        motor.speed(-0.1); // stop the motor after running
+        piSignal = doorOpen; // Update the signal/LED to reflect door state
+        ThisThread::sleep_for(500); // Additional debounce delay after release
+    }
+}
+
+***
+void birdDetected() {
+    while (1) {
+        int status;
+        uint32_t distance;
+        DevI2C *device_i2c = new DevI2C(p28, p27);
+        /* creates the 53L0A1 expansion tof_sensor singleton obj */
+        tof_sensor = XNucleo53L0A1::instance(device_i2c, A2, D8, D2);
+        shdn = 0; //must reset sensor for an mbed reset to work
+        wait(0.1);
+        shdn = 1;
+        wait(0.1);
+        /* init the 53L0A1 tof_sensor with default values */
+        status = tof_sensor->init_board();
+        while (status) {
+            printf("Failed to init tof_sensor! \r\n");
+            status = tof_sensor->init_board();
+        }
+        //loop taking and printing distance
+        int count = 0;
+        
+        while (1) {
+            status = tof_sensor->sensor_centre->get_distance(&distance);
+            if (distance < 200) {
+                count++;
+                if (count == 3) {
+                    printf("BIRD HOME!\r\n");
+                    piSignal = 1; // signal out to pi
+                }
+            } else {
+                piSignal = 0;
+                printf("Nest Empty...\r\n");
+                count = 0;
+            }
+        }
+    }
+}
 ## NodeRED
 For the raspberry pi portion of the project, all example code will be written assuming a Raspberry Pi Zero, but the procedures would be similar setting it up on a different Pi. 
 

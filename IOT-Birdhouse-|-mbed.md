@@ -216,6 +216,7 @@ fs.readFile(‘test.jpg’,
 ```
 This will spin up a small node.js server. You can change the filepath from ‘test.jpg’ to any other alternative if you’d like to save the pictures in a different location.
 # Demo
+![](https://github.com/tjkakade/SmartBirdhouse/blob/main/images/123.gif?raw=true)
 # Conclusions
 ##  Conclusions and Error Analysis
 We diagnosed and debugged quite a few unexpected errors that challenged us throughout the design process for the birdhouse. The errors with corresponding analyses and solutions are listed below:

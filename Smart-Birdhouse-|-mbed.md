@@ -24,6 +24,23 @@ The block diagram is representative of how each device should be interconnected.
 The ToF sensor is integrated with the Pi camera to generate a response once a bird has been detected. If the sensor indicates a bird has entered the house, the camera will capture an image and display it on a locally hosted website using NodeRED. 
 
 ## Pin Layout
+| LPC1768 Pin | Component | Component Pin | Other Pin |
+|-------------|-----------|---------------|-----------|
+| p9          | ICM20948  | DA            | -         |
+| p10         | ICM20948  | CL            | -         |
+| Vout (3.3V) | ICM20948  | Vin           | -         |
+| GND         | ICM20948  | ADO           | -         |
+| GND         | ICM20948  | GND           | -         |
+| Vout (3.3V) | VL53LOX   | Vin           | -         |
+| GND         | VL53LOX   | GND           | -         |
+| p28         | VL53LOX   | SDA           | -         |
+| p27         | VL53LOX   | SCL           | -         |
+| p26         | VL53LOX   | SHDN          | -         |
+| -           | TB6612FNG | AIN1          | Motor Lead (R) |
+| -           | TB6612FNG | AIN2          | Motor Lead (B) |
+| -           | TB6612FNG | VMOT          | Motor Power + |
+| Vout (3.3V) | TB6612FNG | STBY          | -         |
+| GND         | TB6612FNG | GND           | -         |
 ## Setup Images
 
 # Source Code
